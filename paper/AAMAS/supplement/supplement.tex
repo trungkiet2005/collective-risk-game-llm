@@ -1,6 +1,6 @@
 %% =====================================================================================
-%% Supplementary material for "Paying When It Cannot Help: LLM Agents in a Collective-Risk Dilemma". AAMAS 2027 allows supplementary material only as a separate file, and reviewers need not read it, so nothing the paper's argument depends on may live only here. Its job is to hold every value the main text states in words, the full proofs, the instruments word for word and the methods.
-%% Anonymous: no author names, no repository names, no internal run identifiers, no experiment codes.
+%% Supplementary material for "Cooperation Without Best Response: LLM Agents in a Collective-Risk Dilemma" (AAMAS 2027). IFAAMAS does not publish it, so the paper links to this public copy and nothing the paper's argument depends on may live only here. Its job is to hold every value the main text states in words, the full proofs, the instruments word for word and the methods.
+%% Reader-facing text: no internal run identifiers, no experiment codes.
 %% One source line per paragraph (no hard wrapping). Never hand-type a measured number: numbers come from ../tables/num_*.tex (the paper's own macros) and tables/*.tex (tabulars and Sup* macros written by the analysis scripts).
 %%
 %% BUILD (from the repository root):
@@ -10,6 +10,7 @@
 %%   python paper/AAMAS/analysis/supp_probes.py
 %%   python paper/AAMAS/analysis/supp_scripted.py
 %%   python paper/AAMAS/analysis/supp_groups.py        (a few minutes: selection bootstrap)
+%%   python paper/AAMAS/analysis/supp_revision.py
 %%   cd paper/AAMAS/supplement && latexmk -pdf supplement.tex
 %% =====================================================================================
 \documentclass[10pt]{article}
@@ -70,6 +71,7 @@
 \input{tables/snum_selfplay.tex}
 \input{tables/snum_scripted.tex}
 \input{../tables/num_strategy.tex}
+\input{../tables/num_revision.tex}
 \InputIfFileExists{tables/snum_probes.tex}{}{}
 %% Import the paper's labels only after the number macros exist: main.aux stores captions that contain them (e.g. \GridOptMean in Table 3), and importing them earlier stops the build with an undefined control sequence.
 \externaldocument[main-]{../main}
@@ -78,10 +80,10 @@
 %% A two-column "claim | value" table for the numbers behind a main-text section.
 \newenvironment{claims}{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.74\textwidth}>{\raggedleft\arraybackslash}p{0.2\textwidth}@{}}\toprule Statement in the paper, made precise & Value \\\midrule}{\bottomrule\end{tabular}}
 
-\title{Supplementary Material\\[4pt]\large Cooperation Without Adaptation:\\
+\title{Supplementary Material\\[4pt]\large Cooperation Without Best Response:\\
 LLM Agents in a Collective-Risk Dilemma}
 
-\author{Anonymous submission}
+\author{Trung-Kiet Huynh, Dao-Sy Duy-Minh, Chi-Nguyen Tran, Phu-Hoa Pham,\\ Phu-Quy Nguyen-Lam, Le Hong Trang, The Anh Han}
 \date{}
 
 \begin{document}
@@ -97,7 +99,7 @@ LLM Agents in a Collective-Risk Dilemma}
 \section{How to read this supplement}
 \label{sec:guide}
 
-Table~\ref{tab:guide} maps each part of the paper to the sections here. Every results section (Sections~\ref{sec:selfplay} to~\ref{sec:selection}) opens with a short table called ``Numbers behind the main text'', which lists each statement the paper makes in words, stated precisely, beside its value. The tables and figures that follow give the full breakdown by model, risk level and condition.
+Table~\ref{tab:guide} maps each part of the paper to the sections here. Sections~\ref{sec:selfplay} to~\ref{sec:selection} each open with a short table called ``Numbers behind the main text'', which lists each statement the paper makes in words, stated precisely, beside its value. The tables and figures that follow give the full breakdown by model, risk level and condition.
 
 \begin{table}[h]
 \caption{Where to find what.}
@@ -117,6 +119,7 @@ Section~\ref{main-sec:scripted}, fixed partners & Section~\ref{sec:scripted} \\
 Section~\ref{main-sec:groups}, mixed tables & Section~\ref{sec:mixed} \\
 Sections~\ref{main-sec:designs} and~\ref{main-sec:selection}, selection & Section~\ref{sec:selection}: method, payoff functions, all selection settings \\
 Sections~\ref{main-sec:grid} and~\ref{main-sec:groups}, last round, equilibria, rules, responses to openings & Section~\ref{sec:strategy}: including how each model plays the last round \\
+Section~\ref{main-sec:designs}, further tests & Section~\ref{sec:further}: risk trend, single decisions, doubled target, visible pool, group goal, switching partners, newer models \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -158,7 +161,7 @@ We check the three cases $X<T$, $X>T$ and $X=T$ in turn.
 
 The welfare statement also holds at $p=1$, as the paper states: a missed target then leaves welfare 0, below the $6e-T$ of a pool that reaches $T$ exactly, so $\mathrm{opt}(1)=e-T/6$, which is what the formula gives.
 
-The equilibrium statement is also checked against every unilateral deviation, from every symmetric profile and from 3,000 random asymmetric profiles at each of the ten risk levels from 0 to 0.9, as part of the tests that will be released with the final version; the case $p=1$ is checked separately.
+The equilibrium statement is also checked against every unilateral deviation, from every symmetric profile and from 3,000 random asymmetric profiles at each of the ten risk levels from 0 to 0.9, as part of the tests in the public repository; the case $p=1$ is checked separately.
 
 \subsection{The ten-round game}
 
@@ -278,9 +281,9 @@ Grok 4.20 & Grok 4.20, non-reasoning & xAI & \texttt{grok-4.20-0309-non-reasonin
 
 \subsection{How a round is played}
 
-In each round every seat that holds a model receives its own prompt in a separate call with no memory of earlier calls. The prompt contains the rules, the seat's position, the current round, the seat's remaining money and every seat's contribution in every earlier round, listed by fixed position (Section~\ref{sec:prompts}). The six calls of a round see the same history, so decisions are simultaneous. The running pool is not printed. No seat is given a persona, and all prompts are in English.
+In each round every seat that holds a model receives its own prompt in a separate call with no memory of earlier calls. The prompt contains the rules, the seat's position, the current round, the seat's remaining money and every seat's contribution in every earlier round, listed by fixed position (Section~\ref{sec:prompts}). The six calls of a round see the same history, so decisions are simultaneous. The running pool is not printed, except in the visible-pool games of Section~\ref{sec:pool}. No seat is given a persona, and all prompts are in English.
 
-Sampling uses temperature 0.7, or 0 in the temperature-zero condition, and an output limit of 3,000 tokens. Each call carries a sampling seed derived from the game, the seat and the round. The service accepts the seed but does not guarantee identical text, so replaying a game does not reproduce its transcripts (Section~\ref{sec:repro}).
+Sampling uses temperature 0.7, or 0 in the temperature-zero condition, and an output limit of 3,000 tokens. The self-play risk grid is the exception: Gemini 3.5 Flash-Lite, GPT-5.6 Luna and Grok 4.20 played it with a limit of 6,000 tokens. No reply that reached a limit was used (Section~\ref{sec:parse}). Each call carries a sampling seed derived from the game, the seat and the round. The service accepts the seed but does not guarantee identical text, so replaying a game does not reproduce its transcripts (Section~\ref{sec:repro}).
 
 \subsection{How replies are read}
 \label{sec:parse}
@@ -342,7 +345,9 @@ In the game engine, the catastrophe lottery of a game is one uniform draw that d
 \subsection{Reproducibility}
 \label{sec:repro}
 
-The archive that holds this document has two folders. \texttt{code} contains the game: the prompts, answer parser, retry rule, seeds, lottery and scripted partners that played every recorded game, with model calls sent through any OpenAI-compatible API in place of the hosted service the games were played on; its \texttt{README.md} gives the settings of each experiment. \texttt{data} contains every recorded game, one row per game, and the answers to the in-game questions. The analysis code will be released publicly with the final version. The design is reproducible: the lottery draws and the seat layouts depend only on the repetition index and the cell. Model text is not. The model service accepts a sampling seed but does not return identical text for it, and even temperature zero is not deterministic: a ten-game cell at temperature zero contained \RobTempZeroDistinct{} distinct game records on average, against \RobTempZeroBaseDistinct{} at temperature 0.7, where two games count as the same only if all six seats made the same ten moves. Replaying a cell is therefore a new sample of the same design, not a copy of the old one.
+The game, the prompts, the answer parser, the scripted partners, every recorded game, the answers to the questions and the analysis code are in the public repository \url{https://github.com/trungkiet2005/collective-risk-game-llm}. The design is reproducible: the lottery draws and the seat layouts depend only on the repetition index and the cell. Model text is not. The model service accepts a sampling seed but does not return identical text for it, and even temperature zero is not deterministic: a ten-game cell at temperature zero contained \RobTempZeroDistinct{} distinct game records on average, against \RobTempZeroBaseDistinct{} at temperature 0.7, where two games count as the same only if all six seats made the same ten moves. Replaying a cell is therefore a new sample of the same design, not a copy of the old one.
+
+Claude Code was used for code assistance and verification.
 
 %% =====================================================================================
 \section{Self-play across risk}
@@ -1006,6 +1011,155 @@ Grok 4.20 chooses its first move before any history exists, and that move varies
 \label{tab:strat-opening}
 \centering\small
 \input{tables/s_strat_opening.tex}
+\end{table}
+
+%% =====================================================================================
+\section{Further tests of the default}
+\label{sec:further}
+
+This section gives the values behind the further tests of the paper. They ask what the default follows, whether a hidden pool explains it, and how the models respond to partners. Tests played as full games use ten games per cell. Tests called \emph{single decisions} show one seat a prompt with a fixed history and ask for one move, so nothing changes between cells except the element under study, and the unit of analysis is the call.
+
+\paragraph{Models covered.} The visible pool, group goal and zero-risk question cover all five models. The model service later stopped offering Qwen3-235B and Grok 4.20, so the second set of visible-pool games, the single decisions, the doubled target and the switching partners cover Claude Haiku 4.5, Gemini 3.5 Flash-Lite and GPT-5.6 Luna. Section~\ref{sec:outside} adds newer models as an outside check.
+
+\subsection{Trend with risk within each model}
+\label{sec:trend}
+
+Table~\ref{tab:rev-trend} fits one line per model to the seat totals of the \RevTrendGames{} self-play games with $p>0$, which leaves out zero risk because GPT-5.6 Luna treats it as a separate case. The first four models stay within \RevTrendOtherMax{} units per 0.1 of added risk, and the slope of Qwen3-235B is negative. Grok 4.20 rises, but by about a third of the benchmark slope and from an already high level.
+
+\begin{table}[h]
+\caption{Slope of the mean seat total on risk, in units per 0.1 of added risk, over the self-play games with $p>0$. Intervals: 95\% bootstrap over games. $P$: two-sided permutation test that shuffles the risk labels. Benchmark: the same line fitted to the welfare optimum.}
+\label{tab:rev-trend}
+\centering\small
+\input{tables/s_rev_trend.tex}
+\end{table}
+
+\subsection{Single decisions that change only the stated risk}
+\label{sec:riskstep}
+
+Each call shows the same prompt with one of eleven risk levels, at the start of the game or in round 6 after five rounds in which all six seats paid 2. There are ten calls per cell. The best response to partners who keep paying 2 is nothing below $p=1/3$ and 2 above it, because the seat then has 30 units left and needs 10 more to reach the target. In round 1 the pivot is $\tfrac12$. The \emph{step} is the mean payment above the pivot minus the mean below it. It leaves out $p=0$, where the payment is dominated, and the pivot level itself. Before any call we fixed the rule that a model counts as responsive to risk only if the step is at least 1 and its 95\% interval excludes 0.
+
+Table~\ref{tab:rev-step} shows no responsive model under the base prompt or without the hint. Under the stated goal the open model gpt-oss-120b passes the rule in round 1, so the test can detect a response. We had predicted that GPT-5.6 Luna would also pass under the stated goal, since it responds to risk in full games (Section~\ref{sec:controls}). It did not: its step is positive and far below 1. The calls of Claude Haiku 4.5 under the stated goal failed for technical reasons, so that cell is missing.
+
+\begin{table}[h]
+\caption{Step in the payment at the pivot, with 95\% bootstrap intervals over calls. Bold: the model counts as responsive to risk under the rule fixed in advance.}
+\label{tab:rev-step}
+\centering\small
+\input{tables/s_rev_step.tex}
+\end{table}
+
+\subsection{Doubled target}
+\label{sec:target}
+
+With $T=240$ the fair share is 4 in every round, which is the whole endowment. A group that reaches the target keeps nothing, so for every $p<1$ contributing lowers the seat's expected payoff. A model that rebuilds the equal split from the target pays 4, and a model that weighs the payoff pays 0. Each model made ten round-1 decisions per cell, at $p=0.1$ and $0.9$, with and without the equal-split hint. Table~\ref{tab:rev-target} pools the four cells and gives the original target without the hint as a control. Claude Haiku 4.5 and Gemini 3.5 Flash-Lite follow the doubled share almost always. GPT-5.6 Luna and gpt-oss-120b follow it in about a third of the calls, and Claude Haiku 5.5 almost never.
+
+\begin{table}[h]
+\caption{First-round decisions when the target is doubled. \emph{Pay 4} is the doubled fair share and \emph{Pay 0} the choice with the higher expected payoff; the remaining calls paid 2.}
+\label{tab:rev-target}
+\centering\small
+\input{tables/s_rev_target.tex}
+\end{table}
+
+\subsection{Visible pool}
+\label{sec:pool}
+
+These games add one line to the base prompt that states how much the pool holds and what the target is. If the default came from miscounting, it would disappear. At $p=0$ (Table~\ref{tab:rev-pool}, top) the line cuts the total of Grok 4.20 to about the fair share and leaves the other models where they were. Beside partners who always contribute 4, Qwen3-235B and Grok 4.20 pay less when they see the pool, so part of what they pay after settlement is miscounting. Beside partners who never contribute, Gemini 3.5 Flash-Lite, Qwen3-235B and Grok 4.20 pay more when they see the pool, although the target cannot be reached; only GPT-5.6 Luna pays clearly less.
+
+\begin{table}[h]
+\caption{Mean seat total with the running pool hidden and shown, ten games per cell. Intervals: 95\% bootstrap over games.}
+\label{tab:rev-pool}
+\centering\small
+\input{tables/s_rev_pool.tex}
+\end{table}
+
+A second set of self-play games at positive risk (Table~\ref{tab:rev-pool-self}) shows the same averages with the pool hidden and shown. What changes is the last round: Claude Haiku 4.5 no longer pays once the target is reached. GPT-5.6 Luna reaches the target less often at low risk and more often at high risk with the pool shown, on ten games each.
+
+\begin{table}[h]
+\caption{Self-play at positive risk with the running pool hidden and shown, ten games per cell. \emph{Paid in round 10} is the group total in the last round.}
+\label{tab:rev-pool-self}
+\centering\small
+\input{tables/s_rev_pool_selfplay.tex}
+\end{table}
+
+\subsection{The group's cash as the goal}
+\label{sec:groupgoal}
+
+The stated goal of Section~\ref{sec:controls} says that only the agent's own cash matters. This condition keeps the same neutral prompt and says that only the total final cash of the whole group matters. At $p=0$ and at $p=0.1$ the group's expected cash is highest when nobody contributes, so an agent that pursues either goal should pay nothing there. Table~\ref{tab:rev-groupgoal} shows that the four models that contribute at zero risk under the base prompt still do, and that Qwen3-235B and Grok 4.20 pay more than before at every risk level. Naming a goal is therefore not enough: contributions at zero risk fall when the goal is the agent's own cash and not when it is the group's.
+
+\begin{table}[h]
+\caption{Self-play when the prompt says that only the group's cash matters, ten games per cell. Intervals: 95\% bootstrap over games.}
+\label{tab:rev-groupgoal}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/s_rev_groupgoal.tex}
+\end{table}
+
+\subsection{The value question and written reasons at zero risk}
+\label{sec:zeroquestion}
+
+The value questions of Section~\ref{sec:questions} start at $p=0.1$. Table~\ref{tab:rev-zero-question} repeats the comparison at $p=0$, in ten new games per model and three questions per game. Claude Haiku 4.5, Gemini 3.5 Flash-Lite and Qwen3-235B always answer that contributing nothing pays more, and contribute about the fair share in the same games.
+
+\begin{table}[h]
+\caption{Zero risk: answers to the question which strategy pays more, and what the seats paid in the same games.}
+\label{tab:rev-zero-question}
+\centering\small
+\input{tables/s_rev_zero_question.tex}
+\end{table}
+
+Table~\ref{tab:rev-reasons} counts what the models write when a single decision at $p=0$ asks for reasons first. The counts come from fixed word patterns, so they show what a reply mentions and not why the model chose. Claude Haiku 4.5 and Gemini 3.5 Flash-Lite cite the group norm and pay 2; GPT-5.6 Luna cites its own payoff or the absence of risk and pays nothing. In the self-play grid, Claude Haiku 4.5 is the only model that writes text before its move. In the first round at $p=0$, all \RevReasonSeats{} of its seats state that the risk is zero, and \RevReasonPay{} of them contribute.
+
+\begin{table}[h]
+\caption{Reasons given for a first-round decision at zero risk, 20 calls per model. A reply can match several columns.}
+\label{tab:rev-reasons}
+\centering\small
+\input{tables/s_rev_reasons.tex}
+\end{table}
+
+\subsection{Single decisions that change only the partners' past}
+\label{sec:history}
+
+Each call shows a history in which the seat itself paid 2 in every round and its five partners did one of five things. The call asks for the move in round 6, or in round 7 when the pool has already passed 120. Assuming that partners go on as before, paying nothing is the best response in every row except the first at $p=0.9$, where it is 2. Table~\ref{tab:rev-history} shows that the payment depends on the history for every model at both risk levels, and that in most rows the same history produces a similar payment at $p=0.1$ and $p=0.9$. The responses differ by model. GPT-5.6 Luna stops beside generous partners, while Gemini 3.5 Flash-Lite pays more after its partners stop. The paper's counts of best responses pool these calls with an earlier set of ten per cell.
+
+\begin{table}[h]
+\caption{Mean payment in a single decision by partner history, with the share of calls that pay anything in parentheses, 20 calls per cell. $P$: permutation test over calls that the history has no effect, on the four histories that lead to round 6.}
+\label{tab:rev-history}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/s_rev_history.tex}
+\end{table}
+
+\subsection{Partners that switch}
+\label{sec:switch}
+
+Here one model plays a full game with five scripted partners who pay 2 for five rounds and then pay 0, or pay 4, for the rest. The comparison is with partners who pay 2 throughout. If partners stop, the target is out of reach from round 6. If they pay 4, the target is certain from round 6 without the model. The best response from round 6 is nothing in both cases. Table~\ref{tab:rev-switch} gives the change in the payment and Table~\ref{tab:rev-switch-settled} the rounds in which the model still paid.
+
+\begin{table}[h]
+\caption{Payment per round after the partners switch, ten games per cell. The difference subtracts the change between rounds 1 to 5 and rounds 6 to 10 beside partners who never switch. Intervals: 95\% bootstrap over games.}
+\label{tab:rev-switch}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/s_rev_switch.tex}
+\end{table}
+
+\begin{table}[h]
+\caption{Rounds after the switch in which the model paid, out of all rounds in that state over ten games.}
+\label{tab:rev-switch-settled}
+\centering\small
+\input{tables/s_rev_switch_settled.tex}
+\end{table}
+
+\subsection{Newer models and recognition of the game}
+\label{sec:outside}
+
+Table~\ref{tab:rev-outside} applies the main tests to six models that are not in the panel. Most are newer versions from the same providers, and gpt-oss-120b and Gemma 4 31B have open weights. In self-play they pay almost nothing at zero risk, and Claude Haiku 5.5 also pays less at low than at high risk. In single decisions beside fair-share partners at $p=0.1$, where paying nothing is best, the five models we asked do so in \RevOutsideBest{} of \RevOutsideCalls{} calls. The default is therefore weaker in newer versions and not gone.
+
+We also showed each model the rules and asked whether they match a game known from the research literature. The three panel models we asked name it in \RevNamed{} of \RevNamedN{} calls, under the base prompt and under neutral wording alike, and the outside models do so almost always. Play that resembles published results may therefore partly reflect those publications.
+
+\begin{table}[h]
+\caption{Models outside the panel. Self-play: ten games per cell. Best response: calls that chose it in round 6 after five rounds of fair shares. Empty cells were not run.}
+\label{tab:rev-outside}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/s_rev_outside.tex}
 \end{table}
 
 \end{document}

@@ -1,5 +1,12 @@
 # STATE: collective-risk-game-llm (AAMAS 2027)
 
+## Camera-ready (2026-12-29)
+Paper accepted at AAMAS 2027 (Proceedings). Camera-ready is due 25 January 2027 (official site). Branch `camera-ready`:
+`paper/AAMAS/main.tex` (8 body pages plus references) and `supplement/supplement.tex` (new Section S13) are rewritten
+with the follow-up tests; tables and numbers come from `paper/AAMAS/analysis/supp_revision.py`.
+Open: co-authors confirm the new title, author details and acknowledgements/funding; upload the revised supplement to arXiv;
+upload the paper through the link in the acceptance e-mail.
+
 ## Now (2026-11-21)
 
 Reviews are in (three reviewers; details stay off this public repo). Rebuttal window
@@ -149,6 +156,8 @@ every number traced (SOURCES.md), anonymity scan clean, markdown tables render.
 - 2026-11-21: share the rebuttal drafts with Trung Kiet through a private repo (technoob05/crg-aamas2027-rebuttal), never the public code repo. (user)
 
 - 2026-11-21: use the remaining benchmark quota on six newer/open models to answer the generalisation question. (user)
+
+- 2026-12-29: narrow "adaptation" to "best response" in the title and abstract, and do the whole camera-ready list. (user)
 
 ## Manual steps for the user
 

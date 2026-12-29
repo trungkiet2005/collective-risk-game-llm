@@ -7,6 +7,7 @@ Run Python commands from the repository root. These commands analyse stored game
 ```powershell
 python paper/AAMAS/analysis/probes.py
 python paper/AAMAS/analysis/supp_probes.py
+python paper/AAMAS/analysis/supp_revision.py
 python paper/AAMAS/analysis/mixed.py --figure-only
 python paper/AAMAS/analysis/publication_figures.py
 ```
