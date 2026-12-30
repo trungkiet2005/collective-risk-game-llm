@@ -7,6 +7,12 @@ with the follow-up tests; tables and numbers come from `paper/AAMAS/analysis/sup
 Open: co-authors confirm the new title, author details and acknowledgements/funding; upload the revised supplement to arXiv;
 upload the paper through the link in the acceptance e-mail.
 
+Publisher rules, read 2026-12-30 (https://www.scomminc.com/pp/acmsig/aamas2027.htm):
+- The upload is not on OpenReview. submissions@scomminc.com e-mails the upload link and the DOI; ACM Rightsreview e-mails the rights form to the lead contact author. Not yet received in the first author account checked.
+- Title, authors and order must equal the accepted version unless the chairs approve. The new title needs that approval (aamas2027pcs@gmail.com), or it goes back to the accepted title.
+- Still to do: move main.tex to the new camera-ready template (AAMAS_2027_CR_Template_Proceedings.zip), add the DOI, collect an ORCID for all seven authors, update arXiv 2610.22882 before uploading the paper.
+- Done: 8 body pages, US Letter, fonts embedded, no Type 3, arXiv link for the supplement, author name order.
+
 ## Now (2026-11-21)
 
 Reviews are in (three reviewers; details stay off this public repo). Rebuttal window
